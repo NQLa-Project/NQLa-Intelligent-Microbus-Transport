@@ -1,0 +1,98 @@
+{
+  "sources": {
+    "GitLab (DT4A/TfC)": "original, collected Nov-Dec 2022, 104 routes, CC BY-NC 4.0",
+    "GitHub (AhmedAlaa612)": "same GTFS + Arabic names + 2 small fixes"
+  },
+  "tables": {
+    "agency": {
+      "rows": 5,
+      "cols": 4
+    },
+    "routes": {
+      "rows": 104,
+      "cols": 9
+    },
+    "trips_enriched": {
+      "rows": 192,
+      "cols": 12
+    },
+    "stops": {
+      "rows": 441,
+      "cols": 5
+    },
+    "stop_times": {
+      "rows": 2548,
+      "cols": 6
+    },
+    "shapes": {
+      "rows": 29359,
+      "cols": 4
+    },
+    "frequencies": {
+      "rows": 192,
+      "cols": 4
+    }
+  },
+  "missing": {
+    "main_streets": 106,
+    "other_cells": 0
+  },
+  "duplicates": 0,
+  "integrity_broken_links": 0,
+  "vehicles": {
+    "Microbus": 137,
+    "Tomnaya": 26,
+    "Bus": 21,
+    "Minibus": 8
+  },
+  "seats": {
+    "Microbus (P_O_14)": 14,
+    "Tomnaya (P_B_8)": 8
+  },
+  "trip_len_km": {
+    "count": 192.0,
+    "mean": 14.28,
+    "std": 10.68,
+    "min": 1.37,
+    "25%": 5.43,
+    "50%": 11.51,
+    "75%": 19.65,
+    "max": 60.57
+  },
+  "fare_egp": {
+    "count": 192.0,
+    "mean": 5.06,
+    "std": 3.81,
+    "min": 2.0,
+    "25%": 3.0,
+    "50%": 4.0,
+    "75%": 6.0,
+    "max": 45.0
+  },
+  "headway_min_median": 5.0,
+  "stops": {
+    "total": 441,
+    "multi_route": 356,
+    "duplicate_names": 374,
+    "unique_dup_names": 168
+  },
+  "routes": {
+    "total": 104,
+    "two_directions": 88,
+    "missing_return_trips": 16
+  },
+  "flags": {
+    "fare_outlier": 3,
+    "long_trip": 2,
+    "headway_capped_45min": 9
+  },
+  "field_frequency_observations": 121,
+  "time_coverage": "07:00-08:41 (template schedule; frequencies 07:00-22:00)",
+  "modifications": {
+    "merge": "GitHub GTFS + GitLab frequencies, fares, lengths, vehicle types and terminals",
+    "derived_columns": "trips_enriched.csv and trips_analysis.csv (stats, seats, flag_* columns)",
+    "calendar_end_date": "extended to 20271231 (data collected Nov-Dec 2022)",
+    "feed_info_end_date": "extended to 20271231 to match calendar",
+    "original_values": "unchanged; anomalies are flagged, not corrected"
+  }
+}
