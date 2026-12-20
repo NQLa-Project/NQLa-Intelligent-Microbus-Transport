@@ -1,14 +1,14 @@
 # Alexandria Transit Seed Data (GP-1 · Track 2)
 
 Cleaned, merged and validated GTFS feed of Alexandria's public transport, prepared as seed data for NQLa's
-route planning and matching. Built by `nqla_data_pipeline.ipynb`; every file here can be rebuilt from the raw sources.
+route planning and matching. Built by `nqla_alexandria_transit_data_pipeline.ipynb`; every file here can be rebuilt from the raw sources.
 
 ## Contents
 
 ```
 alexandria/
 ├── README.md
-├── nqla_data_pipeline.ipynb      # full pipeline: download → compare → merge → validate → flag → export
+├── nqla_alexandria_transit_data_pipeline.ipynb      # full pipeline: download → compare → merge → validate → flag → export
 └── nqla_data/
     ├── gtfs_merged/
     │   ├── agency.txt  calendar.txt  feed_info.txt  frequencies.txt
