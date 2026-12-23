@@ -40,6 +40,8 @@ dependencies:
   provider: ^6.1.5+1
   dio: ^5.11.1
   material_ui: ^1.11.1
+  flutter_native_splash: ^2.4.8
+  flutter_svg: ^2.6.0
 
 dev_dependencies:
   flutter_test:
@@ -62,6 +64,23 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+    - assets/auth/
+
+  fonts:
+    - family: Alexandria
+      fonts:
+        - asset: assets/fonts/Alexandria-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Alexandria-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Alexandria-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Alexandria-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Alexandria-ExtraBold.ttf
+          weight: 800
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -93,3 +112,30 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+
+# ---------------------------------------------------------------------------
+# Native splash screen (Layer 1) — shown by the OS before Flutter starts.
+# Colors from DESIGN.md: primary #3C7ED3, primary-deep #1C3E70 (dark mode).
+# Artwork source: assets/splash/splash_logo.svg (re-render: python tool/render_splash.py)
+# After any change here run:  dart run flutter_native_splash:create
+# ---------------------------------------------------------------------------
+flutter_native_splash:
+  color: "#3C7ED3"
+  image: assets/splash/splash_logo.png
+  color_dark: "#1C3E70"
+  image_dark: assets/splash/splash_logo.png
+
+  # Android 12+ uses the system SplashScreen API: icon is masked to a circle,
+  # so this image keeps the mark inside the 192dp safe zone of a 288dp canvas.
+  android_12:
+    color: "#3C7ED3"
+    image: assets/splash/splash_logo_android12.png
+    color_dark: "#1C3E70"
+    image_dark: assets/splash/splash_logo_android12.png
+
+  android: true
+  ios: true
+  web: false
+  android_gravity: center
+  ios_content_mode: center

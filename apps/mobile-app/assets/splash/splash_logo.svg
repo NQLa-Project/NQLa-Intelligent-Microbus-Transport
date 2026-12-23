@@ -1,0 +1,23 @@
+<!--
+  NQLa splash mark (mobile). Source for the PNGs in this folder.
+  White microbus + route line, transparent background — sits on brand
+  primary (#3C7ED3) / primary-deep (#1C3E70) from DESIGN.md.
+  Re-export PNGs with: python tool/render_splash.py
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="route" x1="56" y1="190" x2="211" y2="202" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCE8F8"/>
+      <stop offset="1" stop-color="#F29A0E"/>
+    </linearGradient>
+  </defs>
+  <g id="mark">
+    <path d="M62 159V87c0-18 13-31 31-31h70c18 0 31 13 31 31v72" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M66 112h124M81 77v35m94-35v35" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+    <path d="M72 158v12c0 11 9 20 20 20h72c11 0 20-9 20-20v-12" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="95" cy="158" r="9" fill="#DCE8F8"/>
+    <circle cx="161" cy="158" r="9" fill="#DCE8F8"/>
+    <path d="M54 213c22-15 39-15 57 0 18 15 35 15 53 0 15-13 28-15 42-8" stroke="url(#route)" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="205" cy="205" r="9" fill="#F29A0E" stroke="#FFFFFF" stroke-width="4"/>
+  </g>
+</svg>
