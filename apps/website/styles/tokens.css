@@ -1,0 +1,171 @@
+/* ==========================================================================
+   NQLa (نقلة) — Design Tokens
+   Source of truth: DESIGN.md (Warm Sand & Coastal Blue + Amber Accent)
+   Follows Modern Web Guidance color-scheme & light-dark() patterns.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand Primitives */
+  --nq-blue-50: #eef4fc;
+  --nq-blue-100: #dce8f8;
+  --nq-blue-200: #bbd3f1;
+  --nq-blue-300: #83abe2;
+  --nq-blue-400: #5f93da;
+  --nq-blue-500: #3c7ed3;
+  --nq-blue-600: #2d66b5;
+  --nq-blue-700: #245192;
+  --nq-blue-800: #1c3e70;
+  --nq-blue-900: #142c50;
+
+  --nq-amber-50: #fff7e8;
+  --nq-amber-100: #feebc6;
+  --nq-amber-300: #fbc04f;
+  --nq-amber-400: #f8ac2a;
+  --nq-amber-500: #f29a0e;
+  --nq-amber-600: #d17e06;
+  --nq-amber-700: #a65f09;
+  --nq-amber-900: #3d2509;
+
+  --nq-sand-0: #ffffff;
+  --nq-sand-50: #f8f7f6;
+  --nq-sand-100: #f2f0ef;
+  --nq-sand-200: #e6e3e1;
+  --nq-sand-300: #d3cfcc;
+  --nq-sand-600: #5d5955;
+
+  --nq-ink-300: #b5bdcc;
+  --nq-ink-400: #8a95ab;
+  --nq-ink-600: #5a6886;
+  --nq-ink-900: #0f2747;
+
+  --nq-night-600: #2a4068;
+  --nq-night-700: #1c2e4f;
+  --nq-night-800: #14233e;
+  --nq-night-900: #0e1a30;
+  --nq-night-950: #081222;
+
+  --nq-green-100: #e3f6ec;
+  --nq-green-300: #7dd3a6;
+  --nq-green-500: #1fa463;
+  --nq-green-700: #12784a;
+  --nq-green-900: #0c3324;
+
+  --nq-red-100: #fde7e7;
+  --nq-red-300: #f59a9c;
+  --nq-red-400: #ee6b6f;
+  --nq-red-500: #e5484d;
+  --nq-red-700: #b4232a;
+  --nq-red-900: #43161a;
+
+  /* Semantic Surfaces */
+  --nq-bg-canvas: light-dark(var(--nq-sand-100), var(--nq-night-950));
+  --nq-bg-surface: light-dark(var(--nq-sand-0), var(--nq-night-900));
+  --nq-bg-surface-raised: light-dark(var(--nq-sand-50), var(--nq-night-800));
+  --nq-bg-subtle: light-dark(var(--nq-blue-50), var(--nq-night-800));
+
+  /* Semantic Brand & Accent */
+  --nq-bg-brand: light-dark(var(--nq-blue-500), var(--nq-blue-400));
+  --nq-bg-brand-strong: light-dark(var(--nq-blue-600), var(--nq-blue-500));
+  --nq-bg-brand-hover: light-dark(var(--nq-blue-700), var(--nq-blue-600));
+  --nq-bg-brand-soft: light-dark(var(--nq-blue-100), var(--nq-night-700));
+  --nq-bg-accent: light-dark(var(--nq-amber-500), var(--nq-amber-400));
+  --nq-bg-accent-hover: light-dark(var(--nq-amber-600), var(--nq-amber-500));
+  --nq-bg-accent-soft: light-dark(var(--nq-amber-50), var(--nq-amber-900));
+
+  /* Semantic Status */
+  --nq-bg-success-soft: light-dark(var(--nq-green-100), var(--nq-green-900));
+  --nq-bg-error-soft: light-dark(var(--nq-red-100), var(--nq-red-900));
+
+  /* Frosted Glass */
+  --nq-glass-fill: light-dark(rgb(255 255 255 / 0.72), rgb(14 26 48 / 0.76));
+  --nq-glass-fill-strong: light-dark(rgb(255 255 255 / 0.92), rgb(14 26 48 / 0.92));
+  --nq-glass-stroke: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.14));
+
+  /* Semantic Text */
+  --nq-text-primary: light-dark(var(--nq-ink-900), var(--nq-sand-100));
+  --nq-text-secondary: light-dark(var(--nq-ink-600), var(--nq-ink-300));
+  --nq-text-tertiary: var(--nq-ink-400);
+  --nq-text-brand: light-dark(var(--nq-blue-600), var(--nq-blue-300));
+  --nq-text-accent: light-dark(var(--nq-amber-700), var(--nq-amber-300));
+  --nq-text-on-brand: #ffffff;
+  --nq-text-on-accent: var(--nq-ink-900);
+  --nq-text-success: light-dark(var(--nq-green-700), var(--nq-green-300));
+  --nq-text-error: light-dark(var(--nq-red-700), var(--nq-red-300));
+
+  /* Borders */
+  --nq-border-default: light-dark(var(--nq-sand-200), var(--nq-night-700));
+  --nq-border-strong: light-dark(var(--nq-sand-300), var(--nq-night-600));
+  --nq-border-brand: light-dark(var(--nq-blue-500), var(--nq-blue-400));
+  --nq-border-error: light-dark(var(--nq-red-500), var(--nq-red-400));
+  --nq-border-focus: var(--nq-blue-300);
+
+  /* Corridor Route Polyline Tokens */
+  --nq-corridor-c1: #3c7ed3;
+  --nq-corridor-c2: #1fa463;
+  --nq-corridor-c3: #7c5ce0;
+  --nq-corridor-c4: #f29a0e;
+
+  /* Shadows — Ink-Navy tinted, never pure black */
+  --nq-shadow-1: light-dark(
+    0 2px 8px rgb(15 39 71 / 0.06),
+    0 2px 10px rgb(0 0 0 / 0.32)
+  );
+  --nq-shadow-2: light-dark(
+    0 10px 28px -6px rgb(15 39 71 / 0.09),
+    0 12px 32px -6px rgb(0 0 0 / 0.48)
+  );
+  --nq-shadow-3: light-dark(
+    0 20px 48px -10px rgb(15 39 71 / 0.16),
+    0 24px 56px -10px rgb(0 0 0 / 0.65)
+  );
+  --nq-glow-brand: 0 12px 26px -8px rgb(60 126 211 / 0.36);
+  --nq-glow-accent: 0 12px 26px -8px rgb(242 154 14 / 0.44);
+
+  /* Typography */
+  --nq-font-ui: "Alexandria", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --nq-font-display-ar: "Marhey", "Alexandria", sans-serif;
+  --nq-font-display-en: "Alexandria", system-ui, -apple-system, sans-serif;
+  --nq-font-display: var(--nq-font-display-en);
+
+  /* Radii */
+  --nq-radius-xs: 6px;
+  --nq-radius-sm: 10px;
+  --nq-radius-md: 14px;
+  --nq-radius-lg: 20px;
+  --nq-radius-xl: 28px;
+  --nq-radius-2xl: 36px;
+  --nq-radius-full: 999px;
+
+  /* Motion */
+  --nq-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nq-ease-sheet: cubic-bezier(0.16, 1, 0.3, 1);
+  --nq-dur-fast: 160ms;
+  --nq-dur-base: 260ms;
+  --nq-dur-slow: 420ms;
+
+  /* Layout */
+  --nq-container-max: 1240px;
+  --nq-gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --nq-header-h: 76px;
+}
+
+/* Reflect <meta name="color-scheme"> override back into CSS color-scheme */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Arabic typography rules from DESIGN.md: Marhey display + strict 0 tracking */
+:root[lang="ar"] {
+  --nq-font-display: var(--nq-font-display-ar);
+}
+
+:root[lang="ar"],
+:lang(ar) {
+  letter-spacing: 0 !important;
+}

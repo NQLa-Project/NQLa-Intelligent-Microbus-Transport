@@ -1,375 +1,1199 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="NQLa (نقلة) — AI-Powered Intelligent Microbus Transportation Platform for Alexandria, Egypt." />
-  <title>NQLa | نقلة — Intelligent Microbus Platform</title>
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            brand: {
-              50:  '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              900: '#1e3a8a',
-            },
-          },
-        },
-      },
-    };
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
   </script>
+  <title>NQLa | نقلة — Intelligent Microbus Platform for Alexandria</title>
+  <meta name="description" content="AI-powered intelligent microbus transportation for Alexandria, Egypt. Live route planning, real-time ride matching, cabin QR pay, and zero in-vehicle hardware.">
+  <meta name="theme-color" content="#2D66B5">
+  <meta property="og:title" content="NQLa | نقلة — Intelligent Microbus Platform for Alexandria">
+  <meta property="og:description" content="Real-time Alexandria microbus corridor tracking, bilingual Arabic & Franco route planning, cabin QR pay, and zero in-vehicle hardware.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nq8la.tech/">
+  <meta property="og:image" content="/assets/images/hero-riders.jpg">
 
-  <style>
-    html { scroll-behavior: smooth; }
-    .gradient-hero {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #2563eb 100%);
-    }
-    .card-hover {
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card-hover:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 9999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-  </style>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- Preload LCP hero image (Modern Web Guidance: LCP resource priority) -->
+  <link rel="preload" as="image" href="/assets/images/hero-riders.webp" type="image/webp" fetchpriority="high" imagesrcset="/assets/images/hero-riders-sm.webp 960w, /assets/images/hero-riders.webp 1600w" imagesizes="100vw">
+
+  <!-- Google Fonts: Alexandria (UI & EN/AR Body) + Marhey (Arabic Display) per DESIGN.md -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Marhey:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/main.css">
 </head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skipLink">Skip to main content</a>
 
-<body class="font-sans bg-white text-gray-900 antialiased">
-
-  <!-- ══════════════════════════════════════════
-       NAVBAR
-  ══════════════════════════════════════════ -->
-  <nav class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100 shadow-sm">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2 font-bold text-xl text-brand-700">
-        <span class="text-2xl">🚐</span>
-        <span>NQLa</span>
-        <span class="text-gray-400 font-normal text-base">| نقلة</span>
+  <!-- ═══════════════════════════════════════════════════════════════════
+       FLOATING HEADER (Transparent over Hero -> Frosted Pill Bar on Scroll)
+  ═══════════════════════════════════════════════════════════════════ -->
+  <header class="site-header" id="site-header" data-scrolled="false">
+    <div class="site-header__inner">
+      <a href="#top" class="brand-lockup" aria-label="NQLa — نقلة Home">
+        <img src="/assets/icons/logo-mark.svg" alt="" class="brand-mark" width="40" height="40">
+        <span class="brand-name">
+          <span>NQLa</span>
+          <span class="brand-name__ar" lang="ar">نقلة</span>
+        </span>
       </a>
-      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
-        <a href="#features" class="hover:text-brand-600 transition-colors">Features</a>
-        <a href="#team"     class="hover:text-brand-600 transition-colors">Team</a>
-        <a href="#download" class="hover:text-brand-600 transition-colors">Download</a>
-        <a href="#contact"  class="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors">
-          Get Early Access
-        </a>
-      </div>
-    </div>
-  </nav>
 
-  <!-- ══════════════════════════════════════════
-       HERO
-  ══════════════════════════════════════════ -->
-  <section class="gradient-hero min-h-screen flex items-center pt-16">
-    <div class="max-w-6xl mx-auto px-6 py-24 text-center text-white">
-      <div class="badge bg-white/20 text-white mb-6">
-        🎓 Graduation Project · Alexandria, Egypt · 2026–2027
-      </div>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#services" class="header-nav__link" data-i18n="navServices">Services</a>
+        <a href="#routes" class="header-nav__link" data-i18n="navRoutes">Live Routes</a>
+        <a href="#audience" class="header-nav__link" data-i18n="navAudience">Riders &amp; Drivers</a>
+        <a href="#engine" class="header-nav__link" data-i18n="navEngine">AI &amp; Tech</a>
+        <a href="#team" class="header-nav__link" data-i18n="navTeam">Team</a>
+      </nav>
 
-      <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
-        NQLa <span class="opacity-70">|</span>
-        <span class="text-blue-200">نقلة</span>
-      </h1>
+      <div class="header-actions">
+        <a href="#early-access" class="btn btn--accent btn--sm header-cta" data-i18n="ctaGetApp">Get Early Access</a>
 
-      <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto mb-4 font-medium">
-        AI-Powered Intelligent Microbus Transportation for Alexandria
-      </p>
-
-      <p class="text-base md:text-lg text-blue-200 max-w-2xl mx-auto mb-12">
-        Real-time ride matching · Route planning · Egyptian Arabic NLP ·
-        Demand forecasting — all without expensive in-vehicle hardware.
-      </p>
-
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="#download"
-           class="bg-white text-brand-700 font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors shadow-lg">
-          📱 Download the App
-        </a>
-        <a href="#features"
-           class="border-2 border-white/40 text-white font-semibold px-8 py-4 rounded-xl hover:bg-white/10 transition-colors">
-          Learn More ↓
-        </a>
-      </div>
-
-      <!-- Stats Row -->
-      <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
-        <div class="bg-white/10 rounded-2xl p-5">
-          <div class="text-3xl font-bold">0 EGP</div>
-          <div class="text-blue-200 text-sm mt-1">Hardware cost per vehicle</div>
-        </div>
-        <div class="bg-white/10 rounded-2xl p-5">
-          <div class="text-3xl font-bold">4</div>
-          <div class="text-blue-200 text-sm mt-1">AI-powered tracks</div>
-        </div>
-        <div class="bg-white/10 rounded-2xl p-5">
-          <div class="text-3xl font-bold">Alex</div>
-          <div class="text-blue-200 text-sm mt-1">City coverage</div>
-        </div>
-        <div class="bg-white/10 rounded-2xl p-5">
-          <div class="text-3xl font-bold">Real‑time</div>
-          <div class="text-blue-200 text-sm mt-1">GPS ride matching</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       FEATURES
-  ══════════════════════════════════════════ -->
-  <section id="features" class="py-24 bg-gray-50">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <span class="badge bg-brand-100 text-brand-700 mb-4">Platform Capabilities</span>
-        <h2 class="text-4xl font-bold text-gray-900 mt-2">What NQLa Delivers</h2>
-        <p class="text-gray-500 mt-4 max-w-2xl mx-auto">
-          A complete AI-driven ecosystem for Alexandria's microbus network —
-          built for passengers, drivers, and transit administrators.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- Feature 1 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 card-hover">
-          <div class="text-4xl mb-4">🗺️</div>
-          <h3 class="font-bold text-lg mb-2">Route & Multi-Transfer Planning</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">
-            Find the best combination of microbus lines across Alexandria stops —
-            powered by PostGIS spatial queries and graph routing.
-          </p>
-        </div>
-
-        <!-- Feature 2 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 card-hover">
-          <div class="text-4xl mb-4">📡</div>
-          <h3 class="font-bold text-lg mb-2">Real-Time Ride Matching</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">
-            Live GPS streams from driver smartphones via WebSocket —
-            no OBD hardware, no extra cost per vehicle.
-          </p>
-        </div>
-
-        <!-- Feature 3 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 card-hover">
-          <div class="text-4xl mb-4">🧠</div>
-          <h3 class="font-bold text-lg mb-2">Egyptian Arabic NLP</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">
-            Understands Egyptian dialect and Franco-Arabic passenger feedback —
-            sentiment, complaints, and safety concerns auto-classified.
-          </p>
-        </div>
-
-        <!-- Feature 4 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 card-hover">
-          <div class="text-4xl mb-4">📊</div>
-          <h3 class="font-bold text-lg mb-2">Demand Forecasting & Incentives</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">
-            Spatiotemporal ML models predict demand surges by zone and time,
-            then push dynamic incentives to balance driver supply.
-          </p>
-        </div>
-
-        <!-- Feature 5 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 card-hover">
-          <div class="text-4xl mb-4">🛡️</div>
-          <h3 class="font-bold text-lg mb-2">Driver Safety Scoring</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">
-            Continuous safety score per driver based on trip data, complaint
-            classification, and behavioral pattern detection.
-          </p>
-        </div>
-
-        <!-- Feature 6 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 card-hover">
-          <div class="text-4xl mb-4">🤖</div>
-          <h3 class="font-bold text-lg mb-2">Transportation AI Agent</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">
-            LLM-powered agent with verified route retrieval, forecasting tools,
-            and strict safety guardrails for passengers and admins.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       TECH STACK
-  ══════════════════════════════════════════ -->
-  <section class="py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-12">
-        <span class="badge bg-green-100 text-green-700 mb-4">Zero Licensing Cost</span>
-        <h2 class="text-3xl font-bold text-gray-900 mt-2">Built on Open-Source</h2>
-      </div>
-      <div class="flex flex-wrap justify-center gap-4">
-        <span class="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-full font-medium text-sm">Flutter</span>
-        <span class="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-full font-medium text-sm">FastAPI</span>
-        <span class="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-full font-medium text-sm">PostgreSQL + PostGIS</span>
-        <span class="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-full font-medium text-sm">WebSockets</span>
-        <span class="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-full font-medium text-sm">OpenStreetMap</span>
-        <span class="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-full font-medium text-sm">HuggingFace Transformers</span>
-        <span class="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-full font-medium text-sm">LangChain</span>
-        <span class="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-full font-medium text-sm">PyTorch / LightGBM</span>
-        <span class="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-full font-medium text-sm">Docker</span>
-        <span class="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-full font-medium text-sm">Scikit-Learn</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       TEAM
-  ══════════════════════════════════════════ -->
-  <section id="team" class="py-24 bg-gray-50">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <span class="badge bg-purple-100 text-purple-700 mb-4">The Team</span>
-        <h2 class="text-4xl font-bold text-gray-900 mt-2">Meet the Builders</h2>
-        <p class="text-gray-500 mt-4">
-          Supervised by <strong>Prof. Saleh Mesbah</strong> · Alexandria, Egypt · 2026–2027
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-
-        <!-- Track 1 & 2 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100">
-          <div class="badge bg-blue-100 text-blue-700 mb-4">Stream A — App & Geospatial</div>
-          <div class="space-y-3">
-            <div>
-              <p class="font-semibold text-sm">Track 1</p>
-              <p class="text-gray-500 text-sm">Mobile & Admin Frontend (Flutter + OpenStreetMap)</p>
-            </div>
-            <div>
-              <p class="font-semibold text-sm">Track 2</p>
-              <p class="text-gray-500 text-sm">Backend, Geospatial DB & Matching Engine (FastAPI + PostGIS)</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Track 3 & 4 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100">
-          <div class="badge bg-green-100 text-green-700 mb-4">Stream B — AI, NLP & ML</div>
-          <div class="space-y-3">
-            <div>
-              <p class="font-semibold text-sm">Track 3</p>
-              <p class="text-gray-500 text-sm">Spatiotemporal ML, Safety & Simulation (Python)</p>
-            </div>
-            <div>
-              <p class="font-semibold text-sm">Track 4</p>
-              <p class="text-gray-500 text-sm">Egyptian Arabic NLP & Transportation AI Agent</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       DOWNLOAD / CTA
-  ══════════════════════════════════════════ -->
-  <section id="download" class="py-24 gradient-hero text-white text-center">
-    <div class="max-w-3xl mx-auto px-6">
-      <div class="text-5xl mb-6">📱</div>
-      <h2 class="text-4xl font-bold mb-4">Get the NQLa App</h2>
-      <p class="text-blue-200 text-lg mb-10">
-        Currently in development — be the first to know when we launch.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="#contact"
-           class="bg-white text-brand-700 font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors shadow-lg">
-          🔔 Notify Me at Launch
-        </a>
-        <a href="https://github.com/NQLa-Project/NQLa-Intelligent-Microbus-Transport" target="_blank"
-           class="border-2 border-white/40 text-white font-semibold px-8 py-4 rounded-xl hover:bg-white/10 transition-colors">
-          ⭐ Star on GitHub
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       CONTACT
-  ══════════════════════════════════════════ -->
-  <section id="contact" class="py-20 bg-white">
-    <div class="max-w-xl mx-auto px-6 text-center">
-      <h2 class="text-3xl font-bold mb-4">Stay in the Loop</h2>
-      <p class="text-gray-500 mb-8">Leave your email and we'll notify you when NQLa launches.</p>
-      <form class="flex gap-3" onsubmit="handleSubmit(event)">
-        <input
-          type="email"
-          placeholder="your@email.com"
-          required
-          class="flex-1 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
-        />
-        <button type="submit"
-          class="bg-brand-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-brand-700 transition-colors whitespace-nowrap">
-          Notify Me
+        <button type="button" class="header-pill" data-lang-toggle data-i18n-aria="langSwitchAria" aria-label="Switch language to Arabic">
+          <img src="/assets/icons/flag-eg.svg" alt="" class="header-pill__flag" width="20" height="20">
+          <span data-i18n="langPill">En</span>
         </button>
-      </form>
-      <p id="form-msg" class="text-green-600 text-sm mt-3 hidden">✅ You're on the list!</p>
-    </div>
-  </section>
 
-  <!-- ══════════════════════════════════════════
+        <button type="button" class="header-pill" id="drawer-open" aria-expanded="false" aria-controls="nav-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <span data-i18n="menuLabel">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       SLIDE-OVER NAVIGATION DRAWER (Native <dialog> + CSS Scroll-Snap Swipe)
+  ═══════════════════════════════════════════════════════════════════ -->
+  <dialog class="drawer" id="nav-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-scroller">
+      <div class="drawer-spacer" aria-hidden="true"></div>
+      <div class="drawer-sheet">
+        <div class="drawer-header">
+          <span class="brand-lockup" id="drawer-title">
+            <img src="/assets/icons/logo-mark.svg" alt="" class="brand-mark" width="36" height="36">
+            <span class="brand-name">
+              <span>NQLa</span>
+              <span class="brand-name__ar" lang="ar">نقلة</span>
+            </span>
+          </span>
+          <button type="button" class="drawer-close-btn" id="drawer-close" data-i18n-aria="closeMenu" aria-label="Close menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <nav aria-label="Drawer">
+            <ul class="drawer-nav">
+              <li><a href="#services"><span data-i18n="navServices">Services</span><span aria-hidden="true">›</span></a></li>
+              <li><a href="#routes"><span data-i18n="navRoutes">Live Routes</span><span aria-hidden="true">›</span></a></li>
+              <li><a href="#audience"><span data-i18n="navAudience">Riders &amp; Drivers</span><span aria-hidden="true">›</span></a></li>
+              <li><a href="#engine"><span data-i18n="navEngine">AI &amp; Tech</span><span aria-hidden="true">›</span></a></li>
+              <li><a href="#team"><span data-i18n="navTeam">Team</span><span aria-hidden="true">›</span></a></li>
+              <li><a href="#early-access"><span data-i18n="ctaGetApp">Get Early Access</span><span aria-hidden="true">›</span></a></li>
+            </ul>
+          </nav>
+
+          <div class="drawer-settings">
+            <div>
+              <p class="drawer-settings__label" data-i18n="drawerThemeLbl">Appearance</p>
+              <div class="theme-segment" role="group" aria-label="Color theme" style="margin-block-start: 0.45rem;">
+                <button type="button" class="theme-segment__btn" data-theme-choice="system" aria-pressed="true" data-i18n="themeSystem">System</button>
+                <button type="button" class="theme-segment__btn" data-theme-choice="light" aria-pressed="false" data-i18n="themeLight">Light</button>
+                <button type="button" class="theme-segment__btn" data-theme-choice="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="drawer-settings__label" data-i18n="drawerLangLbl">Language</p>
+              <button type="button" class="btn btn--outline btn--sm" data-lang-toggle style="inline-size: 100%; margin-block-start: 0.45rem;">
+                <img src="/assets/icons/flag-eg.svg" alt="" width="18" height="18">
+                <span>English / العربية (مصر)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <a href="#early-access" class="btn btn--accent" data-i18n="ctaGetApp">Get Early Access</a>
+          <a href="https://github.com/NQLa-Project/NQLa-Intelligent-Microbus-Transport" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" data-i18n="ctaGithub">View on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <!-- Sentinel for header scroll transition -->
+    <div id="top" aria-hidden="true"></div>
+
+    <!-- ═════════════════════════════════════════════════════════════════
+         SECTION 1: FULL-BLEED EDITORIAL HERO (inDrive-inspired Story Hero)
+    ═════════════════════════════════════════════════════════════════ -->
+    <section class="hero" aria-label="NQLa Alexandria Showcase">
+      <div class="hero__media-stack" aria-hidden="true">
+        <!-- Slide 1: LCP Candidate (fetchpriority="high", eager) -->
+        <div class="hero__slide-bg is-active">
+          <picture>
+            <source type="image/webp" srcset="/assets/images/hero-riders-sm.webp 960w, /assets/images/hero-riders.webp 1600w" sizes="100vw">
+            <img src="/assets/images/hero-riders.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+
+        <!-- Slides 2–4: Above-the-fold hidden slides deprioritized per Modern Web Guidance -->
+        <div class="hero__slide-bg">
+          <picture>
+            <source type="image/webp" srcset="/assets/images/hero-drivers-sm.webp 960w, /assets/images/hero-drivers.webp 1600w" sizes="100vw">
+            <img src="/assets/images/hero-drivers.jpg" alt="" width="1600" height="900" fetchpriority="low" loading="lazy" decoding="async">
+          </picture>
+        </div>
+
+        <div class="hero__slide-bg">
+          <picture>
+            <source type="image/webp" srcset="/assets/images/hero-corridors-sm.webp 960w, /assets/images/hero-corridors.webp 1600w" sizes="100vw">
+            <img src="/assets/images/hero-corridors.jpg" alt="" width="1600" height="900" fetchpriority="low" loading="lazy" decoding="async">
+          </picture>
+        </div>
+
+        <div class="hero__slide-bg">
+          <picture>
+            <source type="image/webp" srcset="/assets/images/hero-safety-sm.webp 960w, /assets/images/hero-safety.webp 1600w" sizes="100vw">
+            <img src="/assets/images/hero-safety.jpg" alt="" width="1600" height="900" fetchpriority="low" loading="lazy" decoding="async">
+          </picture>
+        </div>
+
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="hero__content">
+        <div id="hero-scroll-sentinel" style="position:absolute; inset-block-start: 0; inline-size: 1px; block-size: 80px;" aria-hidden="true"></div>
+
+        <div class="hero__badge">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          <span data-i18n="heroBadge">Alexandria, Egypt · Graduation Project 2026–2027</span>
+        </div>
+
+        <h1 class="hero__title" tabindex="-1">
+          <span class="hero__highlight" id="hero-highlight">Smart microbuses</span><br>
+          <span id="hero-line-2">across Alexandria,</span><br>
+          <span id="hero-line-3">live in your hand</span>
+        </h1>
+
+        <p class="hero__sub" id="hero-sub">
+          Real-time corridor visibility, upfront official fares, and Arabic/Franco route planning — built for every daily ride along the Corniche and beyond.
+        </p>
+
+        <div class="hero__cta-row">
+          <a href="#early-access" class="btn btn--accent" id="hero-primary-cta">Get Early Access</a>
+          <a href="#routes" class="btn btn--glass-dark">
+            <span data-i18n="heroSecondaryCta">Explore Alexandria routes</span>
+            <svg class="icon-dir" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <div class="hero-stories" id="hero-stories" data-autoplay="running">
+          <div class="hero-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Platform highlights">
+            <button type="button" class="hero-tab" role="tab" aria-selected="true" focusgroupstart tabindex="0">
+              <span data-i18n="tabRiders">Passengers</span>
+              <span class="hero-tab__track" aria-hidden="true"><span class="hero-tab__fill"></span></span>
+            </button>
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" tabindex="-1">
+              <span data-i18n="tabDrivers">Drivers</span>
+              <span class="hero-tab__track" aria-hidden="true"><span class="hero-tab__fill"></span></span>
+            </button>
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" tabindex="-1">
+              <span data-i18n="tabCorridors">AI &amp; Routes</span>
+              <span class="hero-tab__track" aria-hidden="true"><span class="hero-tab__fill"></span></span>
+            </button>
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" tabindex="-1">
+              <span data-i18n="tabSafety">Safety</span>
+              <span class="hero-tab__track" aria-hidden="true"><span class="hero-tab__fill"></span></span>
+            </button>
+          </div>
+
+          <button type="button" class="hero-pause-btn" id="hero-pause-btn" aria-label="Pause hero stories">
+            <svg data-icon="pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+            <svg data-icon="play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="hero-stamp" aria-hidden="true">
+          <span class="hero-stamp__top" data-i18n="heroStampTop">MOVE</span>
+          <span class="hero-stamp__accent" data-i18n="heroStampAccent">SMARTER</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════
+         SECTION 2: "ONE PLATFORM, EVERY ALEXANDRIA JOURNEY" (inDrive Cards)
+    ═════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow" data-i18n="servicesEyebrow">Alexandria Mobility Ecosystem</span>
+          <h2 class="section-title" data-i18n="servicesTitle">One platform, every Alexandria journey</h2>
+          <p class="section-lead" data-i18n="servicesLead">
+            Built specifically for how Alexandria actually moves — organizing existing microbus corridors with zero in-vehicle hardware and upfront official fares.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1: City Corridors -->
+          <div class="service-card-wrap reveal">
+            <article class="service-card">
+              <div class="service-card__art">
+                <picture>
+                  <source type="image/webp" srcset="/assets/images/illus-corridors.webp">
+                  <img src="/assets/images/illus-corridors.jpg" alt="Editorial illustration of an Alexandria commuter microbus with smiling driver and passenger" width="640" height="640" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="service-card__body">
+                <h3 class="service-card__title" data-i18n="s1Title">City Corridors</h3>
+                <p class="service-card__desc" data-i18n="s1Desc">
+                  Track live microbuses along the Corniche, Abu Qir, El-Mahmoudia, and El-Agami with upfront official tariffs.
+                </p>
+                <div class="service-card__links">
+                  <a href="#audience" class="service-link" data-activate-tab="tab-rider">
+                    <span data-i18n="s1Link1">For Passengers</span>
+                    <svg class="icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                  </a>
+                  <a href="#routes" class="service-link">
+                    <span data-i18n="s1Link2">Explore live corridors</span>
+                    <svg class="icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2: Smart Multi-Transfers -->
+          <div class="service-card-wrap reveal">
+            <article class="service-card">
+              <div class="service-card__art">
+                <picture>
+                  <source type="image/webp" srcset="/assets/images/illus-transfers.webp">
+                  <img src="/assets/images/illus-transfers.jpg" alt="Editorial illustration of a commuter walking between connected Alexandria bus stops" width="640" height="640" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="service-card__body">
+                <h3 class="service-card__title" data-i18n="s2Title">Smart Multi-Transfers</h3>
+                <p class="service-card__desc" data-i18n="s2Desc">
+                  Search in Arabic, English, or Franco-Arabic and get clear step-by-step transfer plans with windshield cues.
+                </p>
+                <div class="service-card__links">
+                  <a href="#routes" class="service-link">
+                    <span data-i18n="s2Link1">Try Route Planner</span>
+                    <svg class="icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                  </a>
+                  <a href="#routes" class="service-link">
+                    <span data-i18n="s2Link2">See walking transfers</span>
+                    <svg class="icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 3: Cabin QR & Voice Pay -->
+          <div class="service-card-wrap reveal">
+            <article class="service-card">
+              <div class="service-card__art">
+                <picture>
+                  <source type="image/webp" srcset="/assets/images/illus-qrpay.webp">
+                  <img src="/assets/images/illus-qrpay.jpg" alt="Editorial illustration of scanning a cabin QR code with audio voice confirmation" width="640" height="640" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="service-card__body">
+                <h3 class="service-card__title" data-i18n="s3Title">Cabin QR &amp; Voice Pay</h3>
+                <p class="service-card__desc" data-i18n="s3Desc">
+                  Scan the cabin QR or enter the 4-digit vehicle code. Drivers hear an instant Egyptian Arabic voice receipt hands-free.
+                </p>
+                <div class="service-card__links">
+                  <button type="button" class="service-link" data-open-qr-demo>
+                    <span data-i18n="s3Link1">Try QR Pay Demo</span>
+                    <svg class="icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                  </button>
+                  <a href="#audience" class="service-link" data-activate-tab="tab-driver">
+                    <span data-i18n="s3Link2">For Drivers</span>
+                    <svg class="icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 4: AI Forecasting & Safety -->
+          <div class="service-card-wrap reveal">
+            <article class="service-card">
+              <div class="service-card__art">
+                <picture>
+                  <source type="image/webp" srcset="/assets/images/illus-ai-safety.webp">
+                  <img src="/assets/images/illus-ai-safety.jpg" alt="Editorial illustration of safety shield, city transit nodes, and AI demand forecasting bars" width="640" height="640" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="service-card__body">
+                <h3 class="service-card__title" data-i18n="s4Title">AI Forecasting &amp; Safety</h3>
+                <p class="service-card__desc" data-i18n="s4Desc">
+                  Egyptian Arabic NLP complaint analysis, driver safety scoring, and spatiotemporal demand incentives for dispatchers.
+                </p>
+                <div class="service-card__links">
+                  <a href="#engine" class="service-link">
+                    <span data-i18n="s4Link1">Explore AI Engine</span>
+                    <svg class="icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                  </a>
+                  <a href="#audience" class="service-link" data-activate-tab="tab-admin">
+                    <span data-i18n="s4Link2">For Dispatchers</span>
+                    <svg class="icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════
+         SECTION 3: INTERACTIVE ALEXANDRIA CORRIDOR & FARE EXPLORER
+    ═════════════════════════════════════════════════════════════════ -->
+    <section class="section section--surface" id="routes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow--amber" data-i18n="explorerEyebrow">Interactive Alexandria Preview</span>
+          <h2 class="section-title" data-i18n="explorerTitle">Search routes like a local — Arabic, English, or Franco</h2>
+          <p class="section-lead" data-i18n="explorerLead">
+            Try typing "ma7atet masr", "sidi gaber", "المنشية", or pick a landmark below to inspect official Increment I corridors, transfer walks, and cabin QR codes.
+          </p>
+        </div>
+
+        <div class="explorer-shell reveal">
+          <!-- Search & Route Cards -->
+          <div class="explorer-search-box">
+            <search>
+              <label for="route-search" class="visually-hidden" data-i18n="searchLabel">Search Alexandria destination or corridor</label>
+              <div class="search-input-wrap">
+                <svg class="search-input-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  type="search"
+                  id="route-search"
+                  class="search-input"
+                  autocomplete="off"
+                  data-i18n-placeholder="searchPlaceholder"
+                  placeholder="Try: ma7atet masr, Sidi Gaber, المنشية, C1..."
+                >
+                <button type="button" class="search-clear-btn" id="route-search-clear" hidden data-i18n-aria="searchClear" aria-label="Clear search">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                </button>
+              </div>
+            </search>
+
+            <div class="quick-chips" role="group" aria-label="Quick Alexandria landmarks">
+              <button type="button" class="quick-chip" data-query="ma7atet masr" aria-pressed="false">Mahatet Masr · محطة مصر</button>
+              <button type="button" class="quick-chip" data-query="sidi gaber" aria-pressed="false">Sidi Gaber · سيدي جابر</button>
+              <button type="button" class="quick-chip" data-query="mansheya" aria-pressed="false">El-Mansheya · المنشية</button>
+              <button type="button" class="quick-chip" data-query="mandara" aria-pressed="false">El-Mandara · المندرة</button>
+              <button type="button" class="quick-chip" data-query="agami" aria-pressed="false">El-Agami · العجمي</button>
+              <button type="button" class="quick-chip" data-query="transfer" aria-pressed="false">1-Transfer · تحويلة</button>
+            </div>
+
+            <div class="route-list" id="route-list" aria-live="polite">
+              <!-- Populated dynamically from Increment I Alexandria corridors -->
+            </div>
+          </div>
+
+          <!-- Interactive Alexandria Coastal Topology Map -->
+          <aside class="alex-map-panel" aria-label="Alexandria Corridor Map">
+            <div class="alex-map-header">
+              <div>
+                <p class="alex-map-header__title" data-i18n="mapHeaderTitle">Alexandria Live Corridor Topology</p>
+                <p class="alex-map-header__sub" id="map-active-label" data-i18n="mapHeaderSub">4 Core Corridors · OpenStreetMap &amp; PostGIS Architecture</p>
+              </div>
+              <span class="chip chip--live">
+                <span class="chip__dot" aria-hidden="true"></span>
+                <span>OSM</span>
+              </span>
+            </div>
+
+            <div class="alex-map-canvas">
+              <svg class="alex-map-svg" viewBox="0 0 640 480" role="img" aria-label="Stylized map of Alexandria's 4 microbus corridors along the Mediterranean coast: C1 Corniche, C2 Abu Qir, C3 El-Mahmoudia, and C4 El-Agami">
+                <defs>
+                  <linearGradient id="med-sea" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3C7ED3" stop-opacity="0.28"></stop>
+                    <stop offset="100%" stop-color="#83ABE2" stop-opacity="0.16"></stop>
+                  </linearGradient>
+                </defs>
+
+                <!-- Mediterranean Sea -->
+                <path d="M0,0 L640,0 L640,140 C560,162 490,155 410,185 C330,215 260,212 200,242 C155,264 110,278 0,315 Z" fill="url(#med-sea)"></path>
+                <!-- Coastline shore highlight -->
+                <path d="M0,315 C110,278 155,264 200,242 C260,212 330,215 410,185 C490,155 560,162 640,140" fill="none" stroke="#3C7ED3" stroke-opacity="0.4" stroke-width="2.5"></path>
+
+                <!-- Subtle urban grid -->
+                <g class="map-grid-lines" stroke-width="1">
+                  <line x1="100" y1="220" x2="100" y2="480"></line>
+                  <line x1="220" y1="200" x2="220" y2="480"></line>
+                  <line x1="340" y1="180" x2="340" y2="480"></line>
+                  <line x1="460" y1="150" x2="460" y2="480"></line>
+                  <line x1="560" y1="145" x2="560" y2="480"></line>
+                  <line x1="0" y1="350" x2="640" y2="275"></line>
+                  <line x1="0" y1="420" x2="640" y2="345"></line>
+                </g>
+
+                <!-- Mediterranean label -->
+                <text x="195" y="102" class="map-sea-label" font-size="13" font-weight="700" font-family="Alexandria, sans-serif">MEDITERRANEAN SEA · البحر المتوسط</text>
+
+                <!-- C4: El-Agami <-> El-Mansheya (Amber) -->
+                <path id="path-c4" data-map-corridor="c4" class="map-corridor" d="M62,382 C112,350 156,315 212,272" stroke="#F29A0E"></path>
+
+                <!-- C3: El-Awayed <-> Mahatet Masr (Purple) -->
+                <path id="path-c3" data-map-corridor="c3" class="map-corridor" d="M532,315 C455,342 365,355 268,318" stroke="#7C5CE0"></path>
+
+                <!-- C2: Victoria <-> Mahatet Masr (Emerald) -->
+                <path id="path-c2" data-map-corridor="c2" class="map-corridor" d="M518,225 C448,255 372,276 268,318" stroke="#1FA463"></path>
+
+                <!-- C1: El-Mandara <-> El-Mansheya Corniche (NQLa Blue) -->
+                <path id="path-c1" data-map-corridor="c1" class="map-corridor is-highlighted" d="M578,168 C502,184 432,202 364,225 C304,244 252,256 212,272" stroke="#3C7ED3"></path>
+
+                <!-- Walk Transfer Connector (Sidi Gaber C2 <-> C1) -->
+                <line x1="364" y1="225" x2="378" y2="268" stroke="#5A6886" stroke-width="2.5" stroke-dasharray="5 4"></line>
+
+                <!-- Stop Nodes & Landmark Labels -->
+                <g class="map-stop-labels" font-family="Alexandria, sans-serif" font-size="12" font-weight="700">
+                  <!-- El-Mandara -->
+                  <circle cx="578" cy="168" r="7" fill="#3C7ED3" stroke="#FFFFFF" stroke-width="2.5" class="map-stop-dot" data-map-corridor="c1"></circle>
+                  <text x="530" y="152">El-Mandara</text>
+
+                  <!-- Victoria -->
+                  <circle cx="518" cy="225" r="7" fill="#1FA463" stroke="#FFFFFF" stroke-width="2.5" class="map-stop-dot" data-map-corridor="c2"></circle>
+                  <text x="530" y="232">Victoria</text>
+
+                  <!-- Sidi Gaber Hub -->
+                  <circle cx="364" cy="225" r="8" fill="#0F2747" stroke="#F29A0E" stroke-width="3" class="map-stop-dot" data-map-corridor="t1"></circle>
+                  <text x="334" y="206">Sidi Gaber</text>
+
+                  <!-- El-Mansheya Hub -->
+                  <circle cx="212" cy="272" r="8.5" fill="#0F2747" stroke="#3C7ED3" stroke-width="3" class="map-stop-dot" data-map-corridor="c1"></circle>
+                  <text x="150" y="256">El-Mansheya</text>
+
+                  <!-- Mahatet Masr Hub -->
+                  <circle cx="268" cy="318" r="8" fill="#0F2747" stroke="#1FA463" stroke-width="3" class="map-stop-dot" data-map-corridor="c2"></circle>
+                  <text x="234" y="346">Mahatet Masr</text>
+
+                  <!-- El-Awayed -->
+                  <circle cx="532" cy="315" r="7" fill="#7C5CE0" stroke="#FFFFFF" stroke-width="2.5" class="map-stop-dot" data-map-corridor="c3"></circle>
+                  <text x="498" y="340">El-Awayed</text>
+
+                  <!-- El-Agami -->
+                  <circle cx="62" cy="382" r="7.5" fill="#F29A0E" stroke="#FFFFFF" stroke-width="2.5" class="map-stop-dot" data-map-corridor="c4"></circle>
+                  <text x="42" y="408">El-Agami</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="map-legend">
+              <div class="map-legend__items">
+                <span class="map-legend__item"><span class="map-legend__swatch" style="background: var(--nq-corridor-c1);"></span>C1 Corniche</span>
+                <span class="map-legend__item"><span class="map-legend__swatch" style="background: var(--nq-corridor-c2);"></span>C2 Abu Qir</span>
+                <span class="map-legend__item"><span class="map-legend__swatch" style="background: var(--nq-corridor-c3);"></span>C3 Mahmoudia</span>
+                <span class="map-legend__item"><span class="map-legend__swatch" style="background: var(--nq-corridor-c4);"></span>C4 Agami</span>
+              </div>
+              <span data-i18n="mapHint">Select any corridor to highlight its path</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════
+         SECTION 4: BUILT FOR EVERY SEAT (Accessible Tabs: Rider / Driver / Admin)
+    ═════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="audience">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow" data-i18n="audienceEyebrow">Designed for the Street</span>
+          <h2 class="section-title" data-i18n="audienceTitle">One system, tailored to every seat on the road</h2>
+          <p class="section-lead" data-i18n="audienceLead">
+            From bright Mediterranean sunlight on a driver dashboard to quick one-handed search at a crowded stop.
+          </p>
+        </div>
+
+        <div class="audience-tabs-bar">
+          <div class="audience-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="User perspectives">
+            <button type="button" class="audience-tab" id="tab-rider" role="tab" aria-selected="true" focusgroupstart tabindex="0" data-i18n="audTabRider">For Passengers</button>
+            <button type="button" class="audience-tab" id="tab-driver" role="tab" aria-selected="false" tabindex="-1" data-i18n="audTabDriver">For Drivers</button>
+            <button type="button" class="audience-tab" id="tab-admin" role="tab" aria-selected="false" tabindex="-1" data-i18n="audTabAdmin">For Dispatchers</button>
+          </div>
+        </div>
+
+        <div class="audience-panels">
+          <!-- Panel 1: Passengers -->
+          <div class="audience-panel" role="tabpanel" aria-labelledby="tab-rider" tabindex="0">
+            <div class="audience-card">
+              <div class="audience-visual">
+                <picture>
+                  <source type="image/webp" srcset="/assets/images/editorial-rider.webp">
+                  <img src="/assets/images/editorial-rider.jpg" alt="Smiling Egyptian commuter checking NQLa on his phone inside an Alexandria microbus by the sea" width="800" height="860" loading="lazy" decoding="async">
+                </picture>
+                <div class="audience-visual__glass">
+                  <div>
+                    <div class="audience-visual__glass-label" data-i18n="riderGlassLbl">Corniche Line C1 · Live</div>
+                    <div class="audience-visual__glass-value" data-i18n="riderGlassVal">Arriving in 3 min · 8.00 EGP</div>
+                  </div>
+                  <span class="chip chip--live"><span class="chip__dot" aria-hidden="true"></span><span>C1</span></span>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="section-title" style="font-size: clamp(1.55rem, 2.7vw, 2.25rem);" data-i18n="riderHeading">Stop guessing hand signals and wait times</h3>
+                <p class="section-lead" data-i18n="riderCopy">
+                  Stand at any Alexandria corridor knowing exactly which microbus reaches your stop, what windshield cue to watch for, and the exact official fare before boarding.
+                </p>
+                <ul class="audience-points">
+                  <li class="audience-point">
+                    <div class="audience-point__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                    </div>
+                    <div>
+                      <h4 class="audience-point__title" data-i18n="riderP1Title">Bilingual &amp; Franco-Arabic Search</h4>
+                      <p class="audience-point__desc" data-i18n="riderP1Desc">Type naturally — "ma7atet masr", "سيدي جابر", or "Mansheya" — and get direct or 1-transfer walking journeys.</p>
+                    </div>
+                  </li>
+                  <li class="audience-point">
+                    <div class="audience-point__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+                    </div>
+                    <div>
+                      <h4 class="audience-point__title" data-i18n="riderP2Title">"Waiting at Stop" Proximity Signal</h4>
+                      <p class="audience-point__desc" data-i18n="riderP2Desc">Tap once to let approaching NQLa drivers on your corridor know a rider is waiting ahead.</p>
+                    </div>
+                  </li>
+                  <li class="audience-point">
+                    <div class="audience-point__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"></path></svg>
+                    </div>
+                    <div>
+                      <h4 class="audience-point__title" data-i18n="riderP3Title">Zero Change Disputes with Cabin QR</h4>
+                      <p class="audience-point__desc" data-i18n="riderP3Desc">Pay exact official tariffs via cabin QR or 4-digit vehicle code with automatic cash fallback if signal drops.</p>
+                    </div>
+                  </li>
+                </ul>
+                <button type="button" class="btn btn--primary" data-open-qr-demo data-i18n="tryQrBtn">Try Cabin QR Pay</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Drivers -->
+          <div class="audience-panel" role="tabpanel" aria-labelledby="tab-driver" hidden="until-found">
+            <div class="audience-card">
+              <div class="audience-visual">
+                <picture>
+                  <source type="image/webp" srcset="/assets/images/hero-drivers-sm.webp">
+                  <img src="/assets/images/hero-drivers.jpg" alt="Friendly Alexandria microbus driver with hands on steering wheel and smartphone mounted on dashboard" width="960" height="540" loading="lazy" decoding="async">
+                </picture>
+                <div class="audience-visual__glass">
+                  <div>
+                    <div class="audience-visual__glass-label" data-i18n="driverGlassLbl">Driver Shift · Hands-Free TTS</div>
+                    <div class="audience-visual__glass-value" data-i18n="driverGlassVal" lang="ar">"اتدفع 8 جنيه — كود 0123"</div>
+                  </div>
+                  <span class="chip chip--success">TTS</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="section-title" style="font-size: clamp(1.55rem, 2.7vw, 2.25rem);" data-i18n="driverHeading">Hands-free shifts with zero hardware installed</h3>
+                <p class="section-lead" data-i18n="driverCopy">
+                  Mounted on the driver’s own Android phone in high-contrast daylight dark mode, NQLa speaks payments and waiting riders aloud in Egyptian Arabic — eyes stay on the road.
+                </p>
+                <ul class="audience-points">
+                  <li class="audience-point">
+                    <div class="audience-point__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M12 18h.01"></path></svg>
+                    </div>
+                    <div>
+                      <h4 class="audience-point__title" data-i18n="driverP1Title">0 EGP Vehicle Hardware (BR-08)</h4>
+                      <p class="audience-point__desc" data-i18n="driverP1Desc">No OBD-II boxes, dash terminals, or installation fees — only a smartphone and a printed cabin QR sticker.</p>
+                    </div>
+                  </li>
+                  <li class="audience-point">
+                    <div class="audience-point__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>
+                    </div>
+                    <div>
+                      <h4 class="audience-point__title" data-i18n="driverP2Title">Spoken Egyptian Arabic Alerts (TTS)</h4>
+                      <p class="audience-point__desc" data-i18n="driverP2Desc">Queued voice confirmations announce paid fares and nearby waiting riders without touching or reading the screen.</p>
+                    </div>
+                  </li>
+                  <li class="audience-point">
+                    <div class="audience-point__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M17 7h4v4"></path></svg>
+                    </div>
+                    <div>
+                      <h4 class="audience-point__title" data-i18n="driverP3Title">Smart Demand Heatmaps &amp; Incentives</h4>
+                      <p class="audience-point__desc" data-i18n="driverP3Desc">Forecasting highlights underserved Alexandria zones so drivers spend less time idling and earn more steadily.</p>
+                    </div>
+                  </li>
+                </ul>
+                <button type="button" class="btn btn--accent" data-open-qr-demo data-i18n="modalSpeakBtn">Play Arabic Voice Preview</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Dispatchers & Admin -->
+          <div class="audience-panel" role="tabpanel" aria-labelledby="tab-admin" hidden="until-found">
+            <div class="audience-card">
+              <div class="audience-visual">
+                <div class="admin-preview">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:700; font-size:0.95rem;">admin.nq8la.tech</span>
+                    <span class="chip chip--live"><span class="chip__dot" aria-hidden="true"></span><span>LIVE</span></span>
+                  </div>
+
+                  <div class="admin-preview__row">
+                    <div class="admin-stat">
+                      <div class="admin-stat__val ltr-digits">&lt; 3s</div>
+                      <div class="admin-stat__lbl">Alert latency (BR-07)</div>
+                    </div>
+                    <div class="admin-stat">
+                      <div class="admin-stat__val ltr-digits">94.2</div>
+                      <div class="admin-stat__lbl">Fleet safety index</div>
+                    </div>
+                    <div class="admin-stat">
+                      <div class="admin-stat__val ltr-digits">C1–C4</div>
+                      <div class="admin-stat__lbl">Active Alex corridors</div>
+                    </div>
+                    <div class="admin-stat">
+                      <div class="admin-stat__val">AR / EN</div>
+                      <div class="admin-stat__lbl">NLP feedback stream</div>
+                    </div>
+                  </div>
+
+                  <div class="admin-alert">
+                    <strong>Surge Forecast · Sidi Gaber Hub (+34%)</strong>
+                    <span>Incentive dispatch recommended for 3 available C1/C2 drivers.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="section-title" style="font-size: clamp(1.55rem, 2.7vw, 2.25rem);" data-i18n="adminHeading">Real-time visibility for Alexandria transit hubs</h3>
+                <p class="section-lead" data-i18n="adminCopy">
+                  Built for transit dispatchers and academic evaluators to monitor live GPS telemetry, demand surges, safety scores, and NLP-triaged passenger complaints from one command center.
+                </p>
+                <ul class="audience-points">
+                  <li class="audience-point">
+                    <div class="audience-point__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    </div>
+                    <div>
+                      <h4 class="audience-point__title" data-i18n="adminP1Title">Sub-3s Operations Alerts (BR-07)</h4>
+                      <p class="audience-point__desc" data-i18n="adminP1Desc">Instant alerts for corridor bottlenecks, wait-time spikes, and driver safety threshold dips.</p>
+                    </div>
+                  </li>
+                  <li class="audience-point">
+                    <div class="audience-point__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <div>
+                      <h4 class="audience-point__title" data-i18n="adminP2Title">Egyptian &amp; Franco-Arabic NLP Triage (BR-06)</h4>
+                      <p class="audience-point__desc" data-i18n="adminP2Desc">Automatically classifies colloquial commuter feedback into sentiment, service issues, and urgent safety reports.</p>
+                    </div>
+                  </li>
+                  <li class="audience-point">
+                    <div class="audience-point__icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+                    </div>
+                    <div>
+                      <h4 class="audience-point__title" data-i18n="adminP3Title">Simulation &amp; Held-Out Benchmarks</h4>
+                      <p class="audience-point__desc" data-i18n="adminP3Desc">Replay Alexandria mobility simulations to validate ride-matching wait reductions and incentive efficiency.</p>
+                    </div>
+                  </li>
+                </ul>
+                <a href="#engine" class="btn btn--primary" data-i18n="s4Link1">Explore AI Engine</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════
+         SECTION 5: HIGH-CONTRAST NAVY IMPACT & SAFETY BAND
+    ═════════════════════════════════════════════════════════════════ -->
+    <section class="section section--navy" id="impact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="impactEyebrow">Built on Measurable Engineering</span>
+          <h2 class="section-title" data-i18n="impactTitle">Designed for real Egyptian roads, verified by academic rigor</h2>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card reveal">
+            <div class="metric-card__num ltr-digits" data-i18n="m1Val">0 EGP</div>
+            <p class="metric-card__label" data-i18n="m1Lbl">Hardware cost per microbus (Smartphone GPS only · BR-08)</p>
+          </div>
+          <div class="metric-card reveal">
+            <div class="metric-card__num" data-i18n="m2Val">4 Tracks</div>
+            <p class="metric-card__label" data-i18n="m2Lbl">Parallel Mobile, Geospatial, ML, and Arabic NLP streams</p>
+          </div>
+          <div class="metric-card reveal">
+            <div class="metric-card__num ltr-digits" data-i18n="m3Val">100%</div>
+            <p class="metric-card__label" data-i18n="m3Lbl">Open-source stack — zero commercial map or routing fees</p>
+          </div>
+          <div class="metric-card reveal">
+            <div class="metric-card__num" data-i18n="m4Val">8 BRs</div>
+            <p class="metric-card__label" data-i18n="m4Lbl">Traceable Business Requirements validated end-to-end</p>
+          </div>
+        </div>
+
+        <div class="safety-grid">
+          <article class="safety-card reveal">
+            <span class="safety-card__tag" data-i18n="safe1Tag">BR-05 · SAFETY SCORING</span>
+            <h3 class="safety-card__title" data-i18n="safe1Title">Continuous Driver Safety Scores</h3>
+            <p class="safety-card__desc" data-i18n="safe1Desc">Combines trip telemetry, complaint classification, and driving behavior into transparent safety metrics.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span class="safety-card__tag" data-i18n="safe2Tag">BR-06 · LOCAL NLP</span>
+            <h3 class="safety-card__title" data-i18n="safe2Title">Understands Real Egyptian Speech</h3>
+            <p class="safety-card__desc" data-i18n="safe2Desc">Preprocesses Egyptian Arabic and Franco-Arabic passenger feedback so safety issues never slip through.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span class="safety-card__tag" data-i18n="safe3Tag">GUARDRAILED AI AGENT</span>
+            <h3 class="safety-card__title" data-i18n="safe3Title">Verified Retrieval, Never Hallucinated Routes</h3>
+            <p class="safety-card__desc" data-i18n="safe3Desc">Our Transportation AI Agent queries verified PostGIS corridors and approved system tools under strict safety guardrails.</p>
+          </article>
+          <article class="safety-card reveal">
+            <span class="safety-card__tag" data-i18n="safe4Tag">UPFRONT TARIFFS</span>
+            <h3 class="safety-card__title" data-i18n="safe4Title">Official Fares Before You Board</h3>
+            <p class="safety-card__desc" data-i18n="safe4Desc">Clear official Alexandria tariffs per corridor eliminate negotiation friction and missing coin change.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════
+         SECTION 6: SIX INTELLIGENT PILLARS & OPEN-SOURCE ENGINE
+    ═════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="engine">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow" data-i18n="engineEyebrow">Platform Architecture</span>
+          <h2 class="section-title" data-i18n="engineTitle">Six intelligent pillars, zero licensing lock-in</h2>
+          <p class="section-lead" data-i18n="engineLead">
+            Every capability from geospatial routing to Arabic NLP runs on battle-tested open-source infrastructure.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <article class="capability-card reveal">
+            <div class="capability-card__head">
+              <div class="capability-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>
+              </div>
+              <span class="chip chip--brand">BR-02</span>
+            </div>
+            <h3 class="capability-card__title" data-i18n="cap1Title">Route &amp; Multi-Transfer Planning</h3>
+            <p class="capability-card__desc" data-i18n="cap1Desc">Graph routing over PostGIS spatial topologies combines direct lines and short walks across Alexandria stops.</p>
+            <div class="capability-card__tech">PostgreSQL · PostGIS · OpenStreetMap</div>
+          </article>
+
+          <article class="capability-card reveal">
+            <div class="capability-card__head">
+              <div class="capability-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><circle cx="12" cy="12" r="2"></circle></svg>
+              </div>
+              <span class="chip chip--brand">BR-01 · BR-08</span>
+            </div>
+            <h3 class="capability-card__title" data-i18n="cap2Title">Real-Time Ride Matching</h3>
+            <p class="capability-card__desc" data-i18n="cap2Desc">Fresh smartphone GPS telemetry ranks nearby corridor microbuses to cut waiting time without vehicle trackers.</p>
+            <div class="capability-card__tech">FastAPI · WebSockets · Flutter GPS</div>
+          </article>
+
+          <article class="capability-card reveal">
+            <div class="capability-card__head">
+              <div class="capability-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 10h8M8 14h5"></path></svg>
+              </div>
+              <span class="chip chip--brand">BR-06</span>
+            </div>
+            <h3 class="capability-card__title" data-i18n="cap3Title">Egyptian &amp; Franco-Arabic NLP</h3>
+            <p class="capability-card__desc" data-i18n="cap3Desc">Transformer-based sentiment and complaint classifiers tuned for Alexandrian colloquial text and Arabizi.</p>
+            <div class="capability-card__tech">HuggingFace Transformers · PyTorch</div>
+          </article>
+
+          <article class="capability-card reveal">
+            <div class="capability-card__head">
+              <div class="capability-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+              </div>
+              <span class="chip chip--brand">BR-03 · BR-04</span>
+            </div>
+            <h3 class="capability-card__title" data-i18n="cap4Title">Demand Forecasting &amp; Incentives</h3>
+            <p class="capability-card__desc" data-i18n="cap4Desc">Spatiotemporal ML forecasts zone surges by hour and recommends dynamic incentives to rebalance driver supply.</p>
+            <div class="capability-card__tech">LightGBM · Scikit-Learn · Mobility Sim</div>
+          </article>
+
+          <article class="capability-card reveal">
+            <div class="capability-card__head">
+              <div class="capability-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              </div>
+              <span class="chip chip--brand">BR-05</span>
+            </div>
+            <h3 class="capability-card__title" data-i18n="cap5Title">Driver Safety Scoring</h3>
+            <p class="capability-card__desc" data-i18n="cap5Desc">Computes stable per-driver safety scores from operational trips, feedback signals, and anomaly patterns.</p>
+            <div class="capability-card__tech">Python · Safety Scoring Pipeline</div>
+          </article>
+
+          <article class="capability-card reveal">
+            <div class="capability-card__head">
+              <div class="capability-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg>
+              </div>
+              <span class="chip chip--brand">BR-07</span>
+            </div>
+            <h3 class="capability-card__title" data-i18n="cap6Title">Transportation AI Agent</h3>
+            <p class="capability-card__desc" data-i18n="cap6Desc">Tool-calling LLM assistant uniting verified route lookup, demand forecasts, and admin alert summaries.</p>
+            <div class="capability-card__tech">LangChain · Verified Retrieval · Guardrails</div>
+          </article>
+        </div>
+
+        <div class="stack-strip reveal">
+          <p class="stack-strip__title" data-i18n="stackTitle">100% Open-Source Technology Stack</p>
+          <ul class="stack-pills">
+            <li class="stack-pill">Flutter</li>
+            <li class="stack-pill">FastAPI</li>
+            <li class="stack-pill">PostgreSQL + PostGIS</li>
+            <li class="stack-pill">OpenStreetMap</li>
+            <li class="stack-pill">WebSockets</li>
+            <li class="stack-pill">HuggingFace Transformers</li>
+            <li class="stack-pill">PyTorch / LightGBM</li>
+            <li class="stack-pill">LangChain</li>
+            <li class="stack-pill">Scikit-Learn</li>
+            <li class="stack-pill">Docker</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════
+         SECTION 7: TEAM STREAMS & 4-INCREMENT SCRUM ROADMAP
+    ═════════════════════════════════════════════════════════════════ -->
+    <section class="section section--surface" id="team">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow" data-i18n="teamEyebrow">Graduation Project · 2026–2027</span>
+          <h2 class="section-title" data-i18n="teamTitle">Two coordinated streams, four increments</h2>
+          <p class="section-lead" data-i18n="teamLead">
+            Supervised by Prof. Saleh Mesbah in Alexandria, Egypt — executed in 2-week Scrum sprints with strict requirements traceability.
+          </p>
+        </div>
+
+        <div class="streams-grid">
+          <article class="stream-card reveal">
+            <span class="eyebrow" style="margin-block-end:0;" data-i18n="streamABadge">Stream A — Application &amp; Geospatial Core</span>
+            <div class="stream-track">
+              <h3 class="stream-track__name" data-i18n="track1Name">Track 1 · Mobile, Website &amp; Admin UI</h3>
+              <p class="stream-track__desc" data-i18n="track1Desc">Flutter Passenger &amp; Driver apps, OpenStreetMap rendering, cabin QR &amp; Arabic TTS, Admin Dashboard, and public web portal (nq8la.tech).</p>
+            </div>
+            <div class="stream-track">
+              <h3 class="stream-track__name" data-i18n="track2Name">Track 2 · Backend, PostGIS &amp; Ride Matching</h3>
+              <p class="stream-track__desc" data-i18n="track2Desc">FastAPI gateway, PostgreSQL + PostGIS spatial queries, multi-transfer graph routing, GPS ingestion, and real-time ride matching.</p>
+            </div>
+          </article>
+
+          <article class="stream-card reveal">
+            <span class="eyebrow eyebrow--amber" style="margin-block-end:0;" data-i18n="streamBBadge">Stream B — AI, NLP &amp; Predictive Models</span>
+            <div class="stream-track">
+              <h3 class="stream-track__name" data-i18n="track3Name">Track 3 · Spatiotemporal ML, Safety &amp; Simulation</h3>
+              <p class="stream-track__desc" data-i18n="track3Desc">Demand forecasting models, dynamic driver incentive optimization, driver safety scoring, and synthetic Alexandria mobility simulation.</p>
+            </div>
+            <div class="stream-track">
+              <h3 class="stream-track__name" data-i18n="track4Name">Track 4 · Egyptian Arabic NLP &amp; AI Agent</h3>
+              <p class="stream-track__desc" data-i18n="track4Desc">Colloquial Arabic &amp; Franco-Arabic preprocessing, sentiment/safety classifiers, and guardrailed tool-calling Transportation AI Agent.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Exclusive Native <details name="roadmap"> Accordion -->
+        <div class="reveal">
+          <h3 style="font-size: 1.25rem; font-weight: 800; margin-block-end: 1rem;" data-i18n="roadmapHeading">4-Increment Scrum Roadmap</h3>
+          <div class="roadmap-list">
+            <details class="roadmap-item" name="roadmap" open>
+              <summary class="roadmap-item__summary">
+                <span class="roadmap-item__lead">
+                  <span class="chip chip--success" data-i18n="inc1Status">Active Foundation</span>
+                  <span data-i18n="inc1Title">Increment I — Alexandria Route &amp; Stop Foundation</span>
+                </span>
+                <svg class="roadmap-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="roadmap-item__body">
+                <div class="roadmap-track-box"><strong>Track 1</strong>OpenStreetMap view, bilingual route search, simulated QR wallet + Arabic TTS, website portal</div>
+                <div class="roadmap-track-box"><strong>Track 2</strong>PostGIS spatial schema, FastAPI auth &amp; route foundation, Alexandria corridor dataset</div>
+                <div class="roadmap-track-box"><strong>Track 3</strong>Mobility data audit &amp; Alexandria synthetic traffic/rider simulator</div>
+                <div class="roadmap-track-box"><strong>Track 4</strong>Egyptian Arabic &amp; Franco-Arabic feedback dataset + preprocessing pipeline</div>
+              </div>
+            </details>
+
+            <details class="roadmap-item" name="roadmap">
+              <summary class="roadmap-item__summary">
+                <span class="roadmap-item__lead">
+                  <span class="chip chip--brand" data-i18n="inc2Status">Milestone 2</span>
+                  <span data-i18n="inc2Title">Increment II — Live Ride Matching &amp; Egyptian Arabic NLP</span>
+                </span>
+                <svg class="roadmap-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="roadmap-item__body">
+                <div class="roadmap-track-box"><strong>Track 1</strong>Auth &amp; role routing, live WebSocket GPS integration, feedback &amp; driver profile UI</div>
+                <div class="roadmap-track-box"><strong>Track 2</strong>Real-time ride-matching engine (BR-01), live GPS WebSockets, feedback endpoints</div>
+                <div class="roadmap-track-box"><strong>Track 3</strong>Driver Safety Score module build &amp; validation (BR-05)</div>
+                <div class="roadmap-track-box"><strong>Track 4</strong>Train &amp; deploy Sentiment and Safety Complaint NLP APIs (BR-06)</div>
+              </div>
+            </details>
+
+            <details class="roadmap-item" name="roadmap">
+              <summary class="roadmap-item__summary">
+                <span class="roadmap-item__lead">
+                  <span class="chip chip--brand" data-i18n="inc3Status">Milestone 3</span>
+                  <span data-i18n="inc3Title">Increment III — Demand Forecasting, Incentives &amp; Admin Hub</span>
+                </span>
+                <svg class="roadmap-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="roadmap-item__body">
+                <div class="roadmap-track-box"><strong>Track 1</strong>Driver demand heatmap, incentive alerts UI, Admin Operations Dashboard (BR-07)</div>
+                <div class="roadmap-track-box"><strong>Track 2</strong>ML forecast DB integration, admin reporting &amp; real-time alert pipelines</div>
+                <div class="roadmap-track-box"><strong>Track 3</strong>Spatiotemporal Demand Forecasting (BR-03) &amp; Dynamic Incentive Engine (BR-04)</div>
+                <div class="roadmap-track-box"><strong>Track 4</strong>Prototype Transportation AI Agent with verified PostGIS route retrieval</div>
+              </div>
+            </details>
+
+            <details class="roadmap-item" name="roadmap">
+              <summary class="roadmap-item__summary">
+                <span class="roadmap-item__lead">
+                  <span class="chip chip--brand" data-i18n="inc4Status">Milestone 4</span>
+                  <span data-i18n="inc4Title">Increment IV — Transportation AI Agent &amp; Thesis Evaluation</span>
+                </span>
+                <svg class="roadmap-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="roadmap-item__body">
+                <div class="roadmap-track-box"><strong>Track 1</strong>Embedded AI Agent chat UI &amp; full field UX polish on Android</div>
+                <div class="roadmap-track-box"><strong>Track 2</strong>System load testing, full Docker orchestration &amp; production integration</div>
+                <div class="roadmap-track-box"><strong>Track 3</strong>Full simulation benchmarks for thesis evaluation (BR-01, BR-04)</div>
+                <div class="roadmap-track-box"><strong>Track 4</strong>Connect AI Agent to all tools with strict safety &amp; human-routing guardrails</div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════
+         SECTION 8: EARLY ACCESS & ACCESSIBLE WAITLIST FORM
+    ═════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="early-access">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <span class="eyebrow" style="background: rgb(242 154 14 / 0.22); color: #FEEBC6;" data-i18n="ctaBadge">Launching in Alexandria</span>
+            <h2 class="cta-banner__title" data-i18n="ctaTitle">Be first on board when NQLa launches in Alexandria</h2>
+            <p class="cta-banner__lead" data-i18n="ctaLead">
+              We are building NQLa openly across 4 engineering increments. Join early access for beta APK builds, driver pilots, or academic demo invites.
+            </p>
+            <div class="cta-banner__links">
+              <a href="https://github.com/NQLa-Project/NQLa-Intelligent-Microbus-Transport" target="_blank" rel="noopener noreferrer" class="btn btn--accent">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
+                <span data-i18n="ctaGithub">View on GitHub</span>
+              </a>
+              <a href="#routes" class="btn btn--glass-dark" data-i18n="ctaRoutes">Preview Corridors</a>
+            </div>
+          </div>
+
+          <div class="waitlist-card">
+            <h3 class="waitlist-card__title" data-i18n="waitlistTitle">Request Early Access</h3>
+            <p class="waitlist-card__sub" data-i18n="waitlistSub">No spam — just launch milestones and Alexandria beta builds.</p>
+
+            <form id="waitlist-form" class="waitlist-form" novalidate>
+              <div class="field">
+                <label for="waitlist-email" class="field__label" data-i18n="emailLabel">Email address</label>
+                <span id="waitlist-email-hint" class="field__hint" data-i18n="emailHint">Example: commuter@alexandria.edu.eg</span>
+                <input
+                  type="email"
+                  id="waitlist-email"
+                  name="email"
+                  class="field__control"
+                  inputmode="email"
+                  autocomplete="email"
+                  required
+                  aria-describedby="waitlist-email-hint"
+                  data-error="waitlist-email-error"
+                  data-i18n-placeholder="emailPlaceholder"
+                  placeholder="you@example.com"
+                >
+                <div id="waitlist-email-error" class="field__error">
+                  <svg role="img" aria-label="Error" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>
+                  <span data-i18n="emailError">Enter a valid email address in the format you@example.com.</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="waitlist-role" class="field__label" data-i18n="roleLabel">I am joining as</label>
+                <select id="waitlist-role" name="role" class="field__control">
+                  <option value="rider" data-i18n="roleRider">Alexandria Passenger / Commuter</option>
+                  <option value="driver" data-i18n="roleDriver">Microbus Driver</option>
+                  <option value="evaluator" data-i18n="roleEvaluator">Academic Evaluator / Researcher</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn--primary" style="inline-size: 100%;" data-i18n="submitBtn">Join Early Access</button>
+            </form>
+
+            <div id="waitlist-success" class="form-success" role="status" hidden data-i18n="formSuccess">
+              You are on the Alexandria early-access list. We will reach out as soon as beta builds open.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
        FOOTER
-  ══════════════════════════════════════════ -->
-  <footer class="bg-gray-900 text-gray-400 py-10 text-center text-sm">
-    <p class="text-white font-semibold mb-1">NQLa | نقلة</p>
-    <p>AI-Powered Intelligent Microbus Platform · Alexandria, Egypt</p>
-    <p class="mt-3">
-      © 2026–2027 NQLa Team ·
-      <a href="https://github.com/NQLa-Project/NQLa-Intelligent-Microbus-Transport" target="_blank"
-         class="hover:text-white transition-colors">GitHub</a>
-    </p>
+  ═══════════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand-lockup" style="color: #ffffff;">
+            <img src="/assets/icons/logo-mark.svg" alt="" class="brand-mark" width="40" height="40" loading="lazy">
+            <span class="brand-name">
+              <span>NQLa</span>
+              <span class="brand-name__ar" lang="ar">نقلة</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc" data-i18n="footerDesc">
+            AI-powered intelligent microbus transportation platform built for Alexandria commuters, drivers, and transit operators.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title" data-i18n="footerColPlatform">Platform</h3>
+          <ul class="footer-col__list">
+            <li><a href="#services" data-i18n="navServices">Services</a></li>
+            <li><a href="#routes" data-i18n="navRoutes">Live Routes</a></li>
+            <li><a href="#engine" data-i18n="navEngine">AI &amp; Tech</a></li>
+            <li><a href="#impact" data-i18n="tabSafety">Safety</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title" data-i18n="footerColAudiences">Built For</h3>
+          <ul class="footer-col__list">
+            <li><a href="#audience" data-activate-tab="tab-rider" data-i18n="audTabRider">For Passengers</a></li>
+            <li><a href="#audience" data-activate-tab="tab-driver" data-i18n="audTabDriver">For Drivers</a></li>
+            <li><a href="#audience" data-activate-tab="tab-admin" data-i18n="audTabAdmin">For Dispatchers</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__title" data-i18n="footerColProject">Project</h3>
+          <ul class="footer-col__list">
+            <li><a href="#team" data-i18n="navTeam">Team</a></li>
+            <li><a href="#early-access" data-i18n="ctaGetApp">Get Early Access</a></li>
+            <li><a href="https://github.com/NQLa-Project/NQLa-Intelligent-Microbus-Transport" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footerCopyright">© 2026–2027 NQLa Team · Alexandria, Egypt</p>
+        <p data-i18n="footerSupervisor">Supervised by Prof. Saleh Mesbah</p>
+      </div>
+    </div>
   </footer>
 
-  <script>
-    // Smooth scroll offset for fixed nav
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          const offset = 72;
-          window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
-        }
-      });
-    });
+  <!-- ═══════════════════════════════════════════════════════════════════
+       INTERACTIVE CABIN QR & VOICE RECEIPT MODAL (<dialog closedby="any">)
+  ═══════════════════════════════════════════════════════════════════ -->
+  <dialog class="modal" id="qr-modal" closedby="any" aria-labelledby="qr-modal-title">
+    <div class="modal__head">
+      <h2 class="modal__title" id="qr-modal-title" data-i18n="modalQrTitle">Cabin QR &amp; Voice Receipt Preview</h2>
+      <button type="button" class="drawer-close-btn" id="qr-modal-close" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
 
-    // Simple form feedback
-    function handleSubmit(e) {
-      e.preventDefault();
-      document.getElementById('form-msg').classList.remove('hidden');
-      e.target.reset();
-    }
-  </script>
+    <div class="modal__body">
+      <div class="qr-ticket">
+        <div class="qr-code-box" aria-hidden="true">
+          <svg width="74" height="74" viewBox="0 0 28 28" fill="#0F2747">
+            <path d="M1 1h8v8H1V1zm2 2v4h4V3H3zm16-2h8v8h-8V1zm2 2v4h4V3h-4zM1 19h8v8H1v-8zm2 2v4h4v-4H3zM5 5h2v2H5V5zm16 0h2v2h-2V5zM5 21h2v2H5v-2zM11 3h2v4h-2V3zm4 0h2v2h-2V3zm-2 4h2v2h-2V7zm-2 4h4v2h-4v-2zm6-2h2v4h-2V9zm-6 4h2v4h-2v-4zm4 2h4v2h-4v-2zm6-4h4v2h-4v-2zm2 4h2v4h-2v-4zm-6 4h4v2h-4v-2zm6 2h2v4h-2v-4zm-10 0h2v4h-2v-4zm4 2h2v2h-2v-2z"></path>
+          </svg>
+        </div>
+        <div>
+          <strong id="qr-route-name" style="display:block; font-size: 0.98rem;">C1 · El-Mandara ↔ El-Mansheya</strong>
+          <span style="display:block; font-size: 0.8rem; color: var(--nq-text-secondary); margin-block-start: 0.2rem;" data-i18n="modalQrHint">Printed on front &amp; back rows inside the microbus</span>
+          <span class="qr-vehicle-code ltr-digits" id="qr-vehicle-code">0123</span>
+          <code id="qr-uri" class="ltr-digits" style="display:block; font-size: 0.76rem; color: var(--nq-text-secondary); margin-block-start: 0.35rem;">nqla://pay?v=0123</code>
+        </div>
+      </div>
 
+      <div class="seat-stepper">
+        <span style="font-weight: 700;" data-i18n="modalSeatsLabel">Seats</span>
+        <div class="seat-stepper__controls">
+          <button type="button" class="seat-btn" id="qr-seat-minus" aria-label="Decrease seats">−</button>
+          <strong id="qr-seat-count" class="ltr-digits" style="min-inline-size: 2ch; text-align:center;">1</strong>
+          <button type="button" class="seat-btn" id="qr-seat-plus" aria-label="Increase seats">+</button>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; padding-inline: 0.25rem;">
+        <span style="font-weight:700; color: var(--nq-text-secondary);" data-i18n="modalTotalLabel">Official Total</span>
+        <strong id="qr-total" class="ltr-digits" style="font-size: 1.45rem; color: var(--nq-text-brand);">8.00 EGP</strong>
+      </div>
+
+      <div class="tts-preview-box">
+        <span style="font-size: 0.78rem; font-weight: 700; color: var(--nq-text-secondary);" data-i18n="modalTtsTitle">Driver Phone Speaks Automatically (Hands-Free)</span>
+        <p class="tts-preview-box__quote" id="qr-tts-quote" lang="ar" dir="rtl">«اتدفع 8 جنيه — كود 0123»</p>
+        <button type="button" class="btn btn--secondary btn--sm" id="qr-speak-btn" style="align-self: flex-start; margin-block-start: 0.25rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+          <span data-i18n="modalSpeakBtn">Play Arabic Voice Preview</span>
+        </button>
+      </div>
+
+      <p style="font-size: 0.8rem; color: var(--nq-text-secondary); line-height: 1.55;" data-i18n="modalPayNote">
+        In Increment I this runs on simulated Test Credits with a 5-second timeout cash fallback (no double-charging).
+      </p>
+
+      <button type="button" class="btn btn--primary" id="qr-modal-done" style="inline-size: 100%;" data-i18n="modalCloseBtn">Done</button>
+    </div>
+  </dialog>
+
+  <script src="/scripts/app.js" defer></script>
 </body>
 </html>
